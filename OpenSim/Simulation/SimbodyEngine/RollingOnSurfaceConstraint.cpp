@@ -399,8 +399,8 @@ void RollingOnSurfaceConstraint::updateFromXMLNode(SimTK::Xml::Element& aNode, i
 {
 
     // replace old properties with latest use of Sockets
-    SimTK::Xml::element_iterator body1Element = aNode.element_begin("socket_rolling_body");
-    SimTK::Xml::element_iterator body2Element = aNode.element_begin("socket_surface_body");
+    SimTK::Xml::element_iterator body1Element = aNode.element_begin("rolling_body");
+    SimTK::Xml::element_iterator body2Element = aNode.element_begin("surface_body");
     std::string body1_name(""), body2_name("");
 
     body1Element->getValueAs<std::string>(body1_name);
