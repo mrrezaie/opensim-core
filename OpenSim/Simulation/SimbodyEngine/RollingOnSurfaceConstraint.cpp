@@ -398,53 +398,53 @@ void RollingOnSurfaceConstraint::calcConstraintForces(const SimTK::State& state,
 void RollingOnSurfaceConstraint::updateFromXMLNode(SimTK::Xml::Element& aNode, int versionNumber)
 {
 
-    // replace old properties with latest use of Sockets
-    SimTK::Xml::element_iterator body1Element = aNode.element_begin("socket_rolling_body");
-    SimTK::Xml::element_iterator body2Element = aNode.element_begin("socket_surface_body");
-    std::string body1_name(""), body2_name("");
+    // // replace old properties with latest use of Sockets
+    // SimTK::Xml::element_iterator body1Element = aNode.element_begin("socket_rolling_body");
+    // SimTK::Xml::element_iterator body2Element = aNode.element_begin("socket_surface_body");
+    // std::string body1_name(""), body2_name("");
 
-    body1Element->getValueAs<std::string>(body1_name);
-    body2Element->getValueAs<std::string>(body2_name);
+    // body1Element->getValueAs<std::string>(body1_name);
+    // body2Element->getValueAs<std::string>(body2_name);
 
-    XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
-            "rolling_body", body1_name);
-    XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
-            "surface_body", body2_name);
+    // XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
+    //         "rolling_body", body1_name);
+    // XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
+    //         "surface_body", body2_name);
             
     int documentVersion = versionNumber;
 
     std::cout << "documentVersion: " << documentVersion << std::endl;
 
-    if (documentVersion < XMLDocument::getLatestVersion()){
-        if (documentVersion<30500){
+    // if (documentVersion < XMLDocument::getLatestVersion()){
+    //     if (documentVersion<30500){
 
-            // replace old properties with latest use of Sockets
-            SimTK::Xml::element_iterator body1Element = aNode.element_begin("rolling_body");
-            SimTK::Xml::element_iterator body2Element = aNode.element_begin("surface_body");
-            std::string body1_name(""), body2_name("");
-            // If default constructed then elements not serialized since they
-            // are default values. Check that we have associated elements, then
-            // extract their values.
-            // Constraints in pre-4.0 models are necessarily 1 level deep
-            // (model, constraints), and Bodies are necessarily 1 level deep.
-            // Here we create the correct relative path (accounting for sets
-            // being components).
-            if (body1Element != aNode.element_end()) {
-                body1Element->getValueAs<std::string>(body1_name);
-                body1_name = XMLDocument::updateConnecteePath30517("bodyset",
-                                                                   body1_name);
-            }
-            if (body2Element != aNode.element_end()) {
-                body2Element->getValueAs<std::string>(body2_name);
-                body2_name = XMLDocument::updateConnecteePath30517("bodyset",
-                                                                   body2_name);
-            }
-            XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
-                    "rolling_body", body1_name);
-            XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
-                    "surface_body", body2_name);
-        }
-    }
+    //         // replace old properties with latest use of Sockets
+    //         SimTK::Xml::element_iterator body1Element = aNode.element_begin("rolling_body");
+    //         SimTK::Xml::element_iterator body2Element = aNode.element_begin("surface_body");
+    //         std::string body1_name(""), body2_name("");
+    //         // If default constructed then elements not serialized since they
+    //         // are default values. Check that we have associated elements, then
+    //         // extract their values.
+    //         // Constraints in pre-4.0 models are necessarily 1 level deep
+    //         // (model, constraints), and Bodies are necessarily 1 level deep.
+    //         // Here we create the correct relative path (accounting for sets
+    //         // being components).
+    //         if (body1Element != aNode.element_end()) {
+    //             body1Element->getValueAs<std::string>(body1_name);
+    //             body1_name = XMLDocument::updateConnecteePath30517("bodyset",
+    //                                                                body1_name);
+    //         }
+    //         if (body2Element != aNode.element_end()) {
+    //             body2Element->getValueAs<std::string>(body2_name);
+    //             body2_name = XMLDocument::updateConnecteePath30517("bodyset",
+    //                                                                body2_name);
+    //         }
+    //         XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
+    //                 "rolling_body", body1_name);
+    //         XMLDocument::addConnector(aNode, "Connector_PhysicalFrame_",
+    //                 "surface_body", body2_name);
+    //     }
+    // }
 
     Super::updateFromXMLNode(aNode, versionNumber);
 }
