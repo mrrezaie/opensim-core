@@ -4,6 +4,13 @@ find_package(Catch2 REQUIRED
 set(OSIM_SIMULATION_TEST_LIBS
         osimCommon osimSimulation osimAnalyses osimActuators osimLepton)
 
+OpenSimAddTest(NAME testAddComponents
+        LINKLIBS ${OSIM_SIMULATION_TEST_LIBS}
+        RESOURCES "${OpenSim_SOURCE_DIR}/OpenSim/Examples/ExampleMain/blockMesh.obj"
+                  "${OPENSIM_TEST_RESOURCES_DIR}/std_tugOfWar_forces.mot"
+                  "${OPENSIM_TEST_RESOURCES_DIR}/std_tugOfWar_states.sto"
+        )
+
 OpenSimAddTest(NAME testAssemblySolver
         LINKLIBS ${OSIM_SIMULATION_TEST_LIBS}
         RESOURCES resources/PushUpToesOnGroundExactConstraints.osim
@@ -54,6 +61,11 @@ OpenSimAddTest(NAME testInitState
 
 OpenSimAddTest(NAME testInverseKinematicsSolver
         LINKLIBS ${OSIM_SIMULATION_TEST_LIBS})
+
+OpenSimAddTest(NAME testIterators
+        LINKLIBS ${OSIM_SIMULATION_TEST_LIBS}
+        RESOURCES resources/arm26.osim
+        )
 
 OpenSimAddTest(NAME testManager
         LINKLIBS ${OSIM_SIMULATION_TEST_LIBS}
@@ -106,6 +118,9 @@ OpenSimAddTest(NAME testProbes
         LINKLIBS ${OSIM_SIMULATION_TEST_LIBS})
 
 OpenSimAddTest(NAME testReportersWithModel
+        LINKLIBS ${OSIM_SIMULATION_TEST_LIBS})
+
+OpenSimAddTest(NAME testScholz2015GeometryPath
         LINKLIBS ${OSIM_SIMULATION_TEST_LIBS})
 
 OpenSimAddTest(NAME testSimulationUtilities
